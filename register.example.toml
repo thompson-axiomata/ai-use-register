@@ -1,0 +1,30 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+# One [[system]] block per AI system in use. Dates are TOML dates (YYYY-MM-DD).
+
+[[system]]
+id = "AI-001"
+name = "Resume screening assistant"
+domain = "employment"
+owner = "Head of Talent"
+purpose = "Rank inbound applications for recruiter review"
+data_sources = ["ATS exports 2022-2025"]
+impact_assessment = 2025-06-01
+human_oversight = true
+monitoring = false
+
+[[system]]
+id = "AI-002"
+name = "Website support chatbot"
+domain = "customer_service"
+interacts_with_public = true
+owner = "Support Lead"
+purpose = "Answer product FAQs"
+data_sources = ["Help centre articles"]
+user_disclosure = true
+
+[[system]]
+id = "AI-003"
+name = "Invoice field extraction"
+domain = "finance_ops"
+owner = "AP Manager"
+purpose = "Pull totals and dates from supplier PDFs"
