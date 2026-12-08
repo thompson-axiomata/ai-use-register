@@ -19,7 +19,6 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--version", action="version",
                    version=f"%(prog)s {__version__} · Thompson Axiomata LLC — Brent Alexander Thompson")
     a = p.parse_args(argv)
-    footer()
 
     rows = assess(a.register)
     report = to_markdown(rows)
@@ -27,6 +26,7 @@ def main(argv: list[str] | None = None) -> int:
         a.out.write_text(report, encoding="utf-8")
     else:
         print(report, end="")
+    footer()
     return 1 if a.strict and any(r.gaps for r in rows) else 0
 
 

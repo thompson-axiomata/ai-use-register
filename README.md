@@ -5,13 +5,23 @@
 
 <p align="center"><b>by <a href="https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register">Brent Alexander Thompson</a> · <a href="https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register">Thompson Axiomata LLC</a></b><br><a href="https://thompsonaxiomata.com/services?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register">Services</a> · <a href="https://thompsonaxiomata.com/offerings/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register">Offerings</a> · <a href="https://learn.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register">Learn</a> · <a href="https://demo.thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register">Demos</a> · <a href="https://thompsonaxiomata.com/contact?service=AI+Risk+and+Approval+Review&utm_source=github&utm_medium=readme&utm_campaign=ai-use-register">Book a call</a></p>
 
-Every organisation using AI needs to answer three questions: **what AI do we run, how risky is each system, and which controls are missing?** This tool answers them from one plain-text file.
+**Know what AI you run, how risky each system is, and which controls are missing, from one plain-text file.**
 
-- **Register as code:** one `[[system]]` block per AI system, in TOML, kept in Git.
+<p align="center"><img src="docs/demo-output.png" width="860" alt="Gap report: three AI systems with risk tiers and missing controls"></p>
+
+## Why it matters
+
+ISO/IEC 42001 and the EU AI Act both start with the same step: an inventory of AI systems with a risk rating and the controls each one needs. Most organisations keep that in a spreadsheet nobody updates. This tool keeps it as code in Git and turns it into a checklist on every run.
+
+- **Register as code:** one `[[system]]` block per AI system, in TOML.
 - **Risk tiering:** prohibited / high / limited / minimal, following the shape of the EU AI Act.
-- **Control gaps:** a checklist of missing controls mapped to ISO/IEC 42001 Annex A areas.
+- **Control gaps:** missing controls mapped to ISO/IEC 42001 Annex A areas.
 
-Standard library only. Python 3.11+.
+## How it works
+
+<p align="center"><img src="docs/how-it-works.png" width="860" alt="Register to risk tier to control catalogue to gap report"></p>
+
+Standard library only: no dependencies beyond Python 3.11+.
 
 > **Thompson Axiomata LLC** builds this kind of system for clients. Need an AI register, risk reviews and an ISO/IEC 42001-ready management system for your organisation? [Talk to Brent Alexander Thompson](https://thompsonaxiomata.com/contact?service=AI+Risk+and+Approval+Review&utm_source=github&utm_medium=readme&utm_campaign=ai-use-register).
 
@@ -21,23 +31,6 @@ Standard library only. Python 3.11+.
 uv sync
 uv run ai-register register.example.toml
 uv run pytest
-```
-
-Output (abridged):
-
-```markdown
-| ID | System | Risk tier | Open gaps |
-|---|---|---|---|
-| AI-001 | Resume screening assistant | high | 4 |
-| AI-002 | Website support chatbot | limited | 1 |
-| AI-003 | Invoice field extraction | minimal | 0 |
-
-## AI-001 Resume screening assistant (high)
-
-- [ ] A.5 Impact: impact assessment is older than 12 months
-- [ ] A.6 Lifecycle: performance and drift monitoring in place
-- [ ] A.8 Information: users told they are dealing with AI
-- [ ] A.8 Information: incident reporting contact
 ```
 
 ## Register fields
@@ -58,18 +51,18 @@ Output (abridged):
 | `--out PATH` | Write the Markdown report to a file |
 | `--strict` | Exit 1 if any system has a gap (use it as a CI gate) |
 
-## Layout
+## Project layout
 
-```text
-src/ai_register/register.py   tiering rules, control catalogue, report
-src/ai_register/__main__.py   CLI
-register.example.toml         three example systems
-tests/                        pytest suite
-```
+| Path | Purpose |
+|---|---|
+| `src/ai_register/register.py` | Tiering rules, control catalogue, report |
+| `src/ai_register/__main__.py` | Command-line interface |
+| `register.example.toml` | Three example systems |
+| `tests/` | pytest suite |
 
-## Scope
+## Scope and next steps
 
-The tiers and controls are a deliberately small, readable subset. They help a team start an AI management system (ISO/IEC 42001) and prepare for the EU AI Act. They are not legal advice and do not certify anything. A full engagement tailors the control catalogue, links evidence, and sets review cadences.
+The tiers and controls are a deliberately small, readable subset. They help a team start an AI management system (ISO/IEC 42001) and prepare for the EU AI Act. They are not legal advice and do not certify anything. Client engagements tailor the control catalogue, link evidence and set review cadences.
 
 ## Work with Thompson Axiomata
 
