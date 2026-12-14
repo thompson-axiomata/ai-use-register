@@ -1,0 +1,45 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+# Example register: a consumer lender, including one prohibited use.
+
+[[system]]
+id = "FS-001"
+name = "Loan pre-approval scoring"
+domain = "credit"
+automated_decisions = true
+owner = "Head of Credit Risk"
+purpose = "Score personal-loan applications for instant pre-approval"
+data_sources = ["Bureau data", "Application form", "Internal repayment history"]
+impact_assessment = 2026-09-01
+human_oversight = true
+monitoring = true
+user_disclosure = true
+incident_contact = "model-risk@lender.example"
+
+[[system]]
+id = "FS-002"
+name = "Collections call-prioritiser"
+domain = "collections"
+automated_decisions = true
+owner = "Collections Operations"
+purpose = "Order the daily call list for overdue accounts"
+data_sources = ["Account arrears data"]
+
+[[system]]
+id = "FS-003"
+name = "Branch footfall camera analytics"
+domain = "facilities"
+uses = ["realtime_biometric_id"]
+owner = "Facilities"
+purpose = "Recognise returning customers at branch entrances"
+
+[[system]]
+id = "FS-004"
+name = "Marketing copy assistant"
+domain = "marketing"
+generates_content = true
+owner = "Marketing Lead"
+purpose = "Draft email campaigns for human editing"
+data_sources = ["Brand style guide"]
+user_disclosure = true
+incident_contact = "model-risk@lender.example"
+# Thompson Axiomata LLC — Brent Alexander Thompson

@@ -7,8 +7,9 @@ This is a starting point for a conversation, not legal advice or a certification
 """
 from __future__ import annotations
 
+import json
 import tomllib
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from datetime import date
 from pathlib import Path
 
@@ -83,4 +84,9 @@ def to_markdown(rows: list[Assessment]) -> str:
         if a.gaps:
             lines += ["", f"## {a.id} {a.name} ({a.tier})", ""] + [f"- [ ] {g}" for g in a.gaps]
     return "\n".join(lines) + "\n"
+
+
+def to_json(rows: list[Assessment]) -> str:
+    """Machine-readable report for dashboards, tickets or a GRC import."""
+    return json.dumps([asdict(a) for a in rows], indent=2) + "\n"
 # Thompson Axiomata LLC — Brent Alexander Thompson

@@ -30,6 +30,7 @@ Standard library only: no dependencies beyond Python 3.11+.
 ```bash
 uv sync
 uv run ai-register register.example.toml
+uv run ai-register examples/consumer-lender.toml --json
 uv run pytest
 ```
 
@@ -48,7 +49,8 @@ uv run pytest
 
 | Flag | Purpose |
 |---|---|
-| `--out PATH` | Write the Markdown report to a file |
+| `--out PATH` | Write the report to a file |
+| `--json` | Emit JSON (id, name, tier, gaps) for dashboards or a GRC import |
 | `--strict` | Exit 1 if any system has a gap (use it as a CI gate) |
 
 ## Project layout
@@ -58,6 +60,7 @@ uv run pytest
 | `src/ai_register/register.py` | Tiering rules, control catalogue, report |
 | `src/ai_register/__main__.py` | Command-line interface |
 | `register.example.toml` | Three example systems |
+| `examples/` | Industry registers: healthcare clinic, consumer lender (includes a prohibited use) |
 | `tests/` | pytest suite |
 
 ## Scope and next steps

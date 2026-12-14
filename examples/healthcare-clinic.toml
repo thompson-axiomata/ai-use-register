@@ -1,0 +1,38 @@
+# Thompson Axiomata LLC — Brent Alexander Thompson
+# Example register: a multi-site outpatient clinic.
+
+[[system]]
+id = "HC-001"
+name = "Radiology triage model"
+domain = "healthcare"
+automated_decisions = false
+owner = "Chief Medical Information Officer"
+purpose = "Flag chest X-rays for priority radiologist review"
+data_sources = ["PACS images 2019-2024", "Vendor pre-trained weights"]
+impact_assessment = 2026-03-15
+human_oversight = true
+monitoring = true
+user_disclosure = true
+incident_contact = "ai-incidents@clinic.example"
+
+[[system]]
+id = "HC-002"
+name = "Patient portal symptom chatbot"
+domain = "healthcare"
+interacts_with_public = true
+owner = "Digital Front Door Lead"
+purpose = "Route patients to the right appointment type"
+data_sources = ["Clinical triage protocols"]
+human_oversight = true
+
+[[system]]
+id = "HC-003"
+name = "Visit note summariser"
+domain = "clinical_documentation"
+generates_content = true
+owner = "Nursing Informatics"
+purpose = "Draft visit summaries for clinician sign-off"
+data_sources = ["EHR visit notes"]
+user_disclosure = true
+incident_contact = "ai-incidents@clinic.example"
+# Thompson Axiomata LLC — Brent Alexander Thompson
