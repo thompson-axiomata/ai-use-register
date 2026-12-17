@@ -15,6 +15,7 @@ ai-register = "ai_register.__main__:main"
 
 [project.urls]
 Homepage = "https://thompsonaxiomata.com/?utm_source=pypi&utm_campaign=ai-use-register"
+Documentation = "https://github.com/thompson-axiomata/ai-use-register/blob/main/docs/ARCHITECTURE.md"
 "Work with us" = "https://thompsonaxiomata.com/contact?service=AI+Risk+and+Approval+Review&utm_source=pypi&utm_campaign=ai-use-register"
 
 [dependency-groups]

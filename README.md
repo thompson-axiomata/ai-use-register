@@ -67,6 +67,10 @@ uv run pytest
 
 The tiers and controls are a deliberately small, readable subset. They help a team start an AI management system (ISO/IEC 42001) and prepare for the EU AI Act. They are not legal advice and do not certify anything. Client engagements tailor the control catalogue, link evidence and set review cadences.
 
+## Design notes
+
+Diagrams of the rules and data flow are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Work with Thompson Axiomata
 
 Need an AI register, risk reviews and an ISO/IEC 42001-ready management system for your organisation?
@@ -82,7 +86,7 @@ Need an AI register, risk reviews and an ISO/IEC 42001-ready management system f
 
 ---
 
-Created and maintained by **Brent Alexander Thompson**, founder of **[Thompson Axiomata LLC](https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register)**: data governance, ontology and AI consulting. [Contact](https://thompsonaxiomata.com/contact?service=AI+Risk+and+Approval+Review&utm_source=github&utm_medium=readme&utm_campaign=ai-use-register) · [About](https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register) · [Newsroom](https://thompsonaxiomata.com/newsroom/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register)
+Created and maintained by **Brent Alexander Thompson**, expert ontologist and founder of **[Thompson Axiomata LLC](https://thompsonaxiomata.com/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register)**: data governance, ontology and AI consulting. [Contact](https://thompsonaxiomata.com/contact?service=AI+Risk+and+Approval+Review&utm_source=github&utm_medium=readme&utm_campaign=ai-use-register) · [About](https://thompsonaxiomata.com/about?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register) · [Newsroom](https://thompsonaxiomata.com/newsroom/?utm_source=github&utm_medium=readme&utm_campaign=ai-use-register)
 
 MIT licensed. © 2026 Thompson Axiomata LLC — Brent Alexander Thompson.
 <!-- Thompson Axiomata LLC — Brent Alexander Thompson -->
